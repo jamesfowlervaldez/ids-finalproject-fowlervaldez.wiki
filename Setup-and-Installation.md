@@ -1,1 +1,0 @@
-This is initial text for Setup and installation page
