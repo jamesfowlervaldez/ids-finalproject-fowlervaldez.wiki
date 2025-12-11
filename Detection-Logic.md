@@ -1,1 +1,0 @@
-This is placeholder text  for Detection Logic
