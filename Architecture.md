@@ -1,1 +1,0 @@
-This is placeholder text for Architecture page
