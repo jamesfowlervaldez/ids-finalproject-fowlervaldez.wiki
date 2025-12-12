@@ -19,6 +19,8 @@ Baseline MD5: 92ab3c1d4e9f...
 Current MD5: 92ab3c1d4e9f...
 Result: MATCH
 
+_Note: Due to VM rendering limitations, captured screenshots may appear black when viewed outside the virtual machine. The hash-comparison logic still functions correctly._
+
 
 ---
 
