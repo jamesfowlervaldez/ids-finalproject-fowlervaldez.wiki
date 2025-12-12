@@ -30,7 +30,7 @@ This helps detect unexpected visual changes to the desktop environment.
 ```bash
 md5sum <file>
 - The resulting has values are compared to detect any changes.
-
+```
 ** Detection Outcomes**
 - ** MATCH** -- No Change detected; desktop integrity is perserved.
 - ** ALERT** -- Hashes differ; potential unauthorized visual change detected.
