@@ -27,8 +27,8 @@ This mechanism helps reveal unauthorized desktop changes, GUI tampering, or remo
 
 
 3. MD5 hashes are computed for each image using:
-```bash
-md5sum <file>``
+```bash```
+md5sum <file>
 
 4. Hash values are compared to detect visual differences.
 
