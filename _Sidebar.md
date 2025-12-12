@@ -1,7 +1,7 @@
 ## IDS Wiki Navigation
 
 - [[Home]]
-- [[System Architecture]]
+- [[Page 2 - System Architecture]]
 - [[Detection Logic]]
 - [[Implementation Guide (Setup & Usage)]]
 - [[Results & Analysis]]
