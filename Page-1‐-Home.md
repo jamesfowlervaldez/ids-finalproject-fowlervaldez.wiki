@@ -35,7 +35,6 @@ This Wiki serves as the **official final report** for the project.
 
 ## 📂 Project Directory Structure
 
-
 ids-finalproject-fowlervaldez/
 │
 ├── scripts/
