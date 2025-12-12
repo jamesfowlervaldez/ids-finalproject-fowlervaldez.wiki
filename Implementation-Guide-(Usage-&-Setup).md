@@ -38,7 +38,7 @@ Run the following commands to install required packages:
 
 ```bash
 sudo apt update
-sudo apt install tshark scrot -y
+sudo apt install tshark scrot -y```
 
 **tshark** enables packet capture, and **scrot** enables screenshot generation.
 
