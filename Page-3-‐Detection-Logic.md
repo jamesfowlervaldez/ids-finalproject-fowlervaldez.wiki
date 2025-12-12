@@ -1,112 +1,111 @@
 # Detection Logic
-This section describes the detection mechanisms implemented in the Host-Based Intrusion Detection System (HIDS).  
-Each module is designed to identify potentially suspicious activity occurring on the host system.
 
-The HIDS examines three categories of indicators:
+This section describes the detection mechanisms used by the Host-Based Intrusion Detection System (HIDS).  
+Each module is designed to identify a specific category of suspicious activity occurring on the host system.
 
-1. Screenshot integrity (desktop-level changes)  
-2. Network traffic anomalies  
-3. Authentication failures (SSH brute-force attempts)
+The IDS analyzes three major indicators:
+
+1. **Screenshot integrity** (detecting unexpected visual changes)  
+2. **Network traffic anomalies** (SYN scans, POST bursts)  
+3. **Authentication failures** (SSH brute-force attempts)
 
 ---
 
 # 1. Screenshot Integrity Detection
 
-The system performs a basic integrity check by comparing a baseline screenshot with a newly captured screenshot each time the IDS runs.  
-This helps detect unexpected visual changes to the desktop environment.
+The IDS performs a visual integrity check by comparing a newly captured screenshot against a known baseline.  
+This mechanism helps reveal unauthorized desktop changes, GUI tampering, or remote access activity.
 
-## Method
-- A baseline screenshot is created using `scrot` and saved to:
-/screenshots/baseline/
+## **Method**
 
-
-- The IDS captures a new screenshot during execution and saves it to:
-
-/screenshots/current/
+1. A baseline screenshot is captured using `scrot` and stored in:  
+`/screenshots/baseline/`
 
 
-- The MD5 hashes of both screenshots are computed using:
+2. During each IDS run, a new screenshot is captured and saved to:  
+`/screenshots/current/`
 
+
+3. MD5 hashes are computed for each image using:
 ```bash
-md5sum <file>
-- The resulting has values are compared to detect any changes.
-```
-** Detection Outcomes**
-- ** MATCH** -- No Change detected; desktop integrity is perserved.
-- ** ALERT** -- Hashes differ; potential unauthorized visual change detected.
+md5sum <file>``
+
+4. Hash values are compared to detect visual differences.
+
+**Detection Outcomes**
+
+**MATCH **– No change detected; desktop integrity is preserved.
+**ALERT **– Hash mismatch; unexpected or unauthorized visual change detected.
 
 ## 2. SYN Scan Detection
-SYN scans are a common technique used by attackers to discover open ports on a target system.
-The IDS identifies potential SYN scan activity by detecting incomplete TCP handshakes.
 
-** Method **
+SYN scans are commonly used by attackers to enumerate open ports.
+The IDS detects potential scanning activity by identifying incomplete TCP handshakes.
 
-tshark is executed with the following filter:
+**Method**
+`tshark` is executed with the following filter:
+`tcp.flags.syn == 1 && tcp.flags.ack == 0`
 
-tcp.flags.syn==1 && tcp.flags.ack==0
+This detects SYN packets that did not receive a SYN/ACK response—behavior typical of tools such as Nmap.
 
-This identifies SYN packets that were not followed by a SYN/ACK response — a behavior typically associated with port scanning tools like Nmap.
+**Threshold-Based Alerting**
 
-** Threshold-Based Alerting **
+The number of SYN packets captured is compared to the threshold defined in:
+`ids_config.conf`
 
-The number of captured SYN packets is compared to the threshold defined in:
-
-ids_config.conf
-
-Example threshold:
-
+Example:
 SYN_THRESHOLD=10
 
-If the observed SYN count exceeds the threshold, the IDS flags the event as suspicious.
+If the observed count exceeds the threshold, the IDS flags a possible SYN scan.
 
 ## 3. HTTP POST Activity Detection
+Unusual HTTP POST behavior may indicate:
+* Unauthorized file uploads
+* Data exfiltration attempts
+* Abnormal web application interaction
 
-Anomalies in HTTP POST activity may indicate malicious behavior such as:
-- Unauthorized data uploads
-- Exfiltration attempts
-- Abnormal interactions with web resources
+**Method**
+tshark monitors POST requests using:
+`http.request.method == "POST"`
 
-** Method **
-tshark monitors HTTP POST traffic during a defined capture window using:
-http.request.method == POST
+**Threshold-Based Alerting**
+POST count is compared against:
+`POST_THRESHOLD=<value>`
 
-** Threshold-Based Alerting **
-The POST request count is compared to the configured threshold:
-POST_THRESHOLD=<value>
-If the post count exceeds threshold, the IDS reports a possible anomaly.
+If exceeded, the IDS reports an HTTP POST anomaly.
 
 ## 4. SSH Brute-Force Detection
+Multiple failed SSH login attempts often indicate brute-force attacks.
 
-Repeated failed SSH login attempts can indicate an ongoing brute-force attack against the system.
+**Method**
+The IDS examines the system authentication log:
+`/var/log/auth.log`
 
-** Method**
-The IDS examns the systems' authentication log:
-/var/log/auth.log
+Searching for failures:
+`grep "Failed password" /var/log/auth.log`
 
-Searching for failed login attempts:
-grep "Failed password" /var/log/auth.log
+The count is compared to:
+`SSH_THRESHOLD=<value>`
+If the number of failures exceeds the threshold, a brute-force warning is generated.
 
-The number of failures is compared to:
-SSH_THRESHOLD=<value>
+## 5. Unified Reporting
+Each detection module writes results to a consolidated report created by:
+`packet_analyzer.sh`
 
-If the failure count exeeds the threshold, a brute-force warning is generated.
+**Report Output**
+Reports are saved in:
+`/reports/report_<timestamp>.txt`
 
-## 5. Unified Reporting.
-Each detection module writes resultes to a consolidated report generated by ** packet_analyzer.sh **
+**Unified Historical Log**
+A cumulative log is maintained at:
+`/logs/unified.log`
 
-** Report Output **
-Reports are stored in:
-reports/report_<timestamp>.txt
-
-** Unified Historical Log **
-logs/unified.log
-
-** Report Contents **
+**Report Contents**
 Each report includes:
-
-- Timestamp
-- Screenshot integrity result
-- SYN scan analysis
-- HTTP POST analysis
-- SSH brute-force analysis
-- Summary of any threshold violations
+* Timestamp
+* Screenshot integrity status
+* SYN scan analysis
+* HTTP POST anomaly analysis
+* SSH brute-force results
+* Summary of threshold violations
+This unified reporting structure provides a complete snapshot of system activity for each IDS run.
