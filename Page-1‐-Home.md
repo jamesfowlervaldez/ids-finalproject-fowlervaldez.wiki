@@ -1,5 +1,5 @@
 # Host-Based Intrusion Detection System (IDS)
-## Final Project – CIS 3370 (Fall 2025)
+**Final Project – CIS 3370 (Fall 2025)**  
 **Author:** James Mason Fowler-Valdez  
 **Instructor:** Dr. Gonzalo D. Parra  
 **Course:** Intrusion Detection Systems (IDS)
@@ -7,15 +7,14 @@
 ---
 
 ## 📌 Overview
+This project implements a lightweight **Host-Based Intrusion Detection System (HIDS)** using Bash scripting, Linux utilities, and configurable statistical thresholds.  
+The system monitors:
 
-This project implements a **lightweight Host-Based Intrusion Detection System (HIDS)** using Bash scripting, Linux utilities, and simple statistical thresholds.  
-It monitors:
+- **Network-level indicators:** SYN scans, abnormal HTTP POST activity  
+- **Host-level indicators:** desktop integrity via screenshot hashing  
+- **Authentication-based attacks:** SSH brute-force attempts  
 
-- **Network-level indicators** (SYN scans, abnormal HTTP POST activity)  
-- **Host-level indicators** (desktop integrity via screenshot hashing)  
-- **Authentication attacks** (SSH brute-force attempts)
-
-Results are saved into timestamped **reports** and a consolidated **unified log**, forming a complete, auditable record of system security events.
+All results are saved into timestamped reports and a consolidated unified log, forming a complete, auditable record of system activity.
 
 This Wiki serves as the **official final report** for the project.
 
@@ -23,18 +22,19 @@ This Wiki serves as the **official final report** for the project.
 
 ## 🧩 Features
 
-- **Baseline & Current Screenshot Comparison** (MD5 hashing)
-- **Network Traffic Inspection** using `tshark`
-- **SYN Scan Detection**  
-- **HTTP POST Rate Anomaly Detection**  
-- **SSH Brute-Force Detection** (`auth.log` parsing)
-- **Configurable Thresholds** (`ids_config.conf`)
-- **Automated Report Generation**
-- **Modular Script Architecture**
+- Baseline & current screenshot comparison (MD5 hashing)  
+- Network traffic inspection using `tshark`  
+- SYN scan detection  
+- HTTP POST anomaly detection  
+- SSH brute-force detection (`auth.log` parsing)  
+- Configurable thresholds (`ids_config.conf`)  
+- Automated report generation  
+- Modular script architecture
 
 ---
 
 ## 📂 Project Directory Structure
+
 
 ids-finalproject-fowlervaldez/
 │
@@ -61,26 +61,26 @@ ids-finalproject-fowlervaldez/
 
 ## 📘 Wiki Contents
 
-Use the sidebar (or click below) to navigate:
+Use the sidebar, or click below to navigate:
 
-- [[System Architecture]]  
-- [[Detection Logic]]  
-- [[Implementation Guide (Setup & Usage)]]  
-- [[Results & Analysis]]  
-- [[Appendix (Screenshots, Logs, and Reports)]]
+- [[System Architecture]]
+- [[Detection Logic]]
+- [[Implementation Guide (Setup & Usage)]]
+- [[Results & Analysis]]
+- [[Appendix]]
 
 ---
 
 ## 🎯 Project Mission
 
-To build a **functional, host-based IDS** from scratch using simple Linux tools while demonstrating:
+To build a functional, host-based IDS from scratch using standard Linux tools, demonstrating:
 
-- Understanding of IDS concepts  
-- Ability to monitor network and host activity  
+- Understanding of IDS principles and detection logic  
+- Ability to monitor host and network activity  
 - Skills in Bash scripting and automation  
-- Production of analyzable logs and reports  
+- Creation of analyzable logs and structured reporting  
 
-This project demonstrates not only detection capability but also documentation, reporting, and system organization.
+This project highlights both detection capabilities **and** strong documentation practices.
 
 ---
 
@@ -90,9 +90,10 @@ The final IDS system includes:
 
 - Fully functional monitoring scripts  
 - Configuration file  
-- Testing logs  
-- Final report (this Wiki)  
-- Project board with Issues & Story Points  
-- README documentation  
+- Testing logs & reports  
+- Complete final report (this Wiki)  
+- GitHub Project Board with Issues & Story Points  
+- Full README documentation
 
+---
 
