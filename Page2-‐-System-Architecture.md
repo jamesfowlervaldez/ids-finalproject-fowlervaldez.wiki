@@ -94,7 +94,7 @@ Runs multiple detection modules and generates full IDS reports.
 #### ✔ SYN Scan Detection
 Uses a `tshark` filter to detect incomplete TCP handshakes:
 
-```bash
+```bash```
 tcp.flags.syn==1 && tcp.flags.ack==0
 
 ✔ **HTTP POST Anomaly Detection**
